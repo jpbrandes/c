@@ -6,6 +6,7 @@ int main() {
     printf("Enter the elements of the 20x20 matrix:\n");
     for(lines = 0; lines < 20; lines++) {
         for(colunes = 0; colunes < 20; colunes++) {
+            printf("Type a element for the matrix: ");
             scanf("%f", &Matrix[lines][colunes]);
         }
     }
