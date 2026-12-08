@@ -1,6 +1,9 @@
+#Used to ignore useless files.
+
 *.exe
 .vscode/
 .idea/
 *.un~
 *.un
 Study/
+.c.swp
