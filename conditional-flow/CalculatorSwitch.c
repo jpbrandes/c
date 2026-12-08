@@ -49,7 +49,7 @@ int main()
         
         default:
             printf("Wrong mathematical operation. Try again.\n");
-            break; // Erro message.
+            break; // Error message.
     }
 
     return 0;

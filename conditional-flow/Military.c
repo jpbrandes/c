@@ -28,6 +28,4 @@ int main() {
             printf("Candidate %s is not fit for military service (only men are accepted).\n\n", name);
         }
     }
-} // The secret to the conditional flow is putting everything inside the for loop so it can read the data for 100 candidates, and inside the for loop placing the conditions to check whether the candidate is fit or not for military service.
-// The program checks if the candidate is male, is between 18 and 30 years old, and has good health. If all conditions are met, the candidate is considered fit for military service. Otherwise, they are considered not fit.
-// Without the for loop, everything would have to be done manually.
+}

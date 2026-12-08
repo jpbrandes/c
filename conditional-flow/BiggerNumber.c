@@ -10,10 +10,10 @@ int main() {
 
     if (number1 > number2) {
         printf("The first number (%d) is greater than the second (%d).\n", number1, number2);
-    } else if (number2 > number1) {
+    } else if (number1 < number2) {
         printf("The second number (%d) is greater than the first (%d).\n", number2, number1);
-    } else {
-        printf("The numbers are equal (%d).\n", number1);
+    } else if (number1 == number2) {
+        printf("The numbers are equal.\n");
     }
 
     return 0;
