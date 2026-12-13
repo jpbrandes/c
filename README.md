@@ -24,4 +24,4 @@ And to run that program:
 - `records`: Primarily use struct in the data structure. Records organize and store the data the user enters, used for customer identification.
 - `recursivity`: That directory contains programs that are solved by recurive methods.
 - `sequential-flow`: Similar to the conditional one, but this one involves having a fluid sequence in data manipulation.	
-- `sub_algorithm`: Global functions outside of main. Used to create functions or global code, used throughout the program.
+- `sub-algorithm`: Global functions outside of main. Used to create functions or global code, used throughout the program.
