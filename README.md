@@ -5,7 +5,7 @@ The goal of this repository is to cover the C programming language from the basi
 To compile and run a program from the terminal, simply use the following command:
 
 ```bash
-gcc <programname.c> -o programname
+gcc programname.c -o programname
 ```
 
 And to run that program:
