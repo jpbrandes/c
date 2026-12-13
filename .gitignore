@@ -7,3 +7,5 @@
 *.un
 Study/
 .c.swp
+*.o
+*.h
