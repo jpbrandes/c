@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
-
+#include <ctype.h>
+#include <stdlib.h>
 typedef struct Book{
 
     char book_title[100];
@@ -9,6 +10,18 @@ typedef struct Book{
     int book_year;
 
 } Book;
+
+int only_digits(const char *str) {
+    if (str[0] == '\0') {
+        return 0;
+    }
+    for (int each_index = 0; str[each_index] != '\0'; each_index++) {
+        if (!isdigit((unsigned char)str[each_index])) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 int main()
 {
@@ -36,26 +49,54 @@ int main()
         }
         strcpy(collection[book_counter].book_autor, buffer_reader);
 
-        printf("Type the book id: ");
-        fgets(buffer_reader, 100, stdin);
-        buffer_reader[strcspn(buffer_reader, "\n")] = '\0';
-        if (strcmp(buffer_reader, "exit()") == 0) {
-            break;
-        }
-        buffer_reader[9] = '\0';
-        strcpy(collection[book_counter].book_id, buffer_reader);
+        int should_exit = 0;
 
-        printf("Type the book year: ");
-        if (scanf("%d", &collection[book_counter].book_year) != 1) {
+        while (1) {
+            printf("Type the book id: ");
             fgets(buffer_reader, 100, stdin);
             buffer_reader[strcspn(buffer_reader, "\n")] = '\0';
+
             if (strcmp(buffer_reader, "exit()") == 0) {
+                should_exit = 1;
                 break;
             }
+            if (strlen(buffer_reader) >= 10) {
+                printf("ID too long (max 9 digits).\n");
+                continue;
+            }
+            if (!only_digits(buffer_reader)) {
+                printf("Only numbers allowed.\n");
+                continue;
+            }
+
+            strcpy(collection[book_counter].book_id, buffer_reader);
+            break;
         }
 
-        int ch;
-        while ((ch = getchar()) != '\n' && ch != EOF) {
+        if (should_exit) {
+            break;
+        }
+
+        while (1) {
+            printf("Type the book year: ");
+            fgets(buffer_reader, 100, stdin);
+            buffer_reader[strcspn(buffer_reader, "\n")] = '\0';
+
+            if (strcmp(buffer_reader, "exit()") == 0) {
+                should_exit = 1;
+                break;
+            }
+            if (!only_digits(buffer_reader)) {
+                printf("Only numbers allowed.\n");
+                continue;
+            }
+
+            collection[book_counter].book_year = atoi(buffer_reader);
+            break;
+        }
+
+        if (should_exit) {
+            break;
         }
 
         book_counter++;
