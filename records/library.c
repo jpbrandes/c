@@ -1,3 +1,21 @@
+/*
+ * 1. In the function declaration / signature: int *book_counter
+ *    Here, '*' is part of the variable's TYPE.
+ *    - Read as: "book_counter is a pointer to an int" (i.e., it stores a
+ *      memory address where an int lives).
+ *    - It does not mean it is already accessing the value right now; it is
+ *      only defining what the variable is.
+ *
+ * 2. Inside the function (in the code): *book_counter
+ *    Here, '*' acts as the dereference operator (or "go to the address").
+ *    - Read as: "the value stored at the address pointed to by book_counter".
+ *    - Examples:
+ *      * *book_counter = 0; -> goes to book_counter's memory address in
+ *        main and stores 0 there.
+ *      * (*book_counter)++; -> takes the value stored there and adds 1
+ *        (parentheses are needed because ++ has higher precedence than *).
+ */
+
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
