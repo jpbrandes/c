@@ -23,37 +23,40 @@ int only_digits(const char *str) {
     return 1;
 }
 
-int main()
-{
+int info_gathering(Book collection[], int max_books, int *book_counter) {
+    *book_counter = 0;
 
-    Book collection[50];
-
-    int book_counter = 0;
-    while (book_counter < 50) {
-
+    while (*book_counter < max_books) {
         char buffer_reader[100];
 
         printf("Type the book title: ");
-        fgets(buffer_reader, 100, stdin);
+        if (fgets(buffer_reader, sizeof(buffer_reader), stdin) == NULL) {
+            break;
+        }
         buffer_reader[strcspn(buffer_reader, "\n")] = '\0';
         if (strcmp(buffer_reader, "exit()") == 0) {
             break;
         }
-        strcpy(collection[book_counter].book_title, buffer_reader);
+        strcpy(collection[*book_counter].book_title, buffer_reader);
 
         printf("Type the book autor: ");
-        fgets(buffer_reader, 100, stdin);
+        if (fgets(buffer_reader, sizeof(buffer_reader), stdin) == NULL) {
+            break;
+        }
         buffer_reader[strcspn(buffer_reader, "\n")] = '\0';
         if (strcmp(buffer_reader, "exit()") == 0) {
             break;
         }
-        strcpy(collection[book_counter].book_autor, buffer_reader);
+        strcpy(collection[*book_counter].book_autor, buffer_reader);
 
         int should_exit = 0;
 
         while (1) {
             printf("Type the book id: ");
-            fgets(buffer_reader, 100, stdin);
+            if (fgets(buffer_reader, sizeof(buffer_reader), stdin) == NULL) {
+                should_exit = 1;
+                break;
+            }
             buffer_reader[strcspn(buffer_reader, "\n")] = '\0';
 
             if (strcmp(buffer_reader, "exit()") == 0) {
@@ -69,7 +72,7 @@ int main()
                 continue;
             }
 
-            strcpy(collection[book_counter].book_id, buffer_reader);
+            strcpy(collection[*book_counter].book_id, buffer_reader);
             break;
         }
 
@@ -79,7 +82,10 @@ int main()
 
         while (1) {
             printf("Type the book year: ");
-            fgets(buffer_reader, 100, stdin);
+            if (fgets(buffer_reader, sizeof(buffer_reader), stdin) == NULL) {
+                should_exit = 1;
+                break;
+            }
             buffer_reader[strcspn(buffer_reader, "\n")] = '\0';
 
             if (strcmp(buffer_reader, "exit()") == 0) {
@@ -91,7 +97,7 @@ int main()
                 continue;
             }
 
-            collection[book_counter].book_year = atoi(buffer_reader);
+            collection[*book_counter].book_year = atoi(buffer_reader);
             break;
         }
 
@@ -99,16 +105,37 @@ int main()
             break;
         }
 
-        book_counter++;
+        (*book_counter)++;
+    }
+
+    return *book_counter;
+}
+
+void show_books(const Book collection[], int book_counter){
+    if (book_counter ==0){
+        printf("\nNo book registered.\n");
+        return;
     }
 
     printf("\n--- Registered Books ---\n");
-    for(int book_show = 0; book_show < book_counter; book_show++){
+    for (int book_show = 0; book_show < book_counter; book_show++) {
         printf("Book #%d\n", book_show + 1);
         printf("  Title : %s\n", collection[book_show].book_title);
         printf("  Author: %s\n", collection[book_show].book_autor);
         printf("  ID    : %s\n", collection[book_show].book_id);
-        printf("  Year  : %d\n", collection[book_show].book_year);    
+        printf("  Year  : %d\n", collection[book_show].book_year);
     }
+
+}
+
+int main()
+{
+
+    Book collection[50];
+    int book_counter = 0;
+
+    info_gathering(collection, 50, &book_counter);
+    show_books(collection, book_counter);
+    
     return 0;
 }
