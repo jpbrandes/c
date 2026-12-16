@@ -10,11 +10,12 @@ int main()
     pointer = &variable; // Pointing to variable address. A pointer points to the memory address.
 
     printf("Variable content = %d\n", variable); // Just the content.
-    printf("Variable address = %p\n", &variable);  // Variable Address.
+    printf("Variable address = %p\n", &variable);  // Variable address.
 
     printf("Variable content pointed by ptr = %d\n", *pointer); // Content pointed to the pointer.
-    printf("Variable address pointed by ptr = %p\n", pointer);  // Addres pointed by pointer.
-    printf("pointer address = %p\n", &pointer);
+    printf("Variable address pointed by ptr = %p\n", pointer);  // Address pointed by pointer.
+
+    printf("pointer address = %p\n", &pointer); // Address of the pointer
 
     printf("--------------\n");
 
@@ -25,6 +26,7 @@ int main()
 
     printf("Variable content pointed by ptr = %d\n", *pointer);
     printf("Variable address pointed by ptr = %p\n", pointer); 
+    
     printf("pointer address = %p\n", &pointer);
     
     return 0;
