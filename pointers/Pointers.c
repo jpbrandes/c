@@ -67,3 +67,5 @@ int main()
  *
 - &variable: gets the memory address of the variable.
  */
+
+ //TIP:
