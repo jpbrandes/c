@@ -12,7 +12,7 @@ int main()
     printf("Variable content = %d\n", variable); // Just the content.
     printf("Variable address = %p\n", &variable);  // Variable address.
 
-    printf("Variable content pointed by ptr = %d\n", *pointer); // Content pointed to the pointer.
+    printf("Variable content pointed by ptr = %d\n", *pointer); // Content pointed to the pointer. I can change the value of the variable using dereference.
     printf("Variable address pointed by ptr = %p\n", pointer);  // Address pointed by pointer.
 
     printf("pointer address = %p\n", &pointer); // Address of the pointer
