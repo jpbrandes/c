@@ -25,3 +25,4 @@ And to run that program:
 - `recursivity`: That directory contains programs that are solved by recurive methods.
 - `sequential-flow`: Similar to the conditional one, but this one involves having a fluid sequence in data manipulation.	
 - `sub-algorithm`: Global functions outside of main. Used to create functions or global code, used throughout the program.
+- `files`: This covers the study of C files and how to manipulate and write data to files.
