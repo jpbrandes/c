@@ -3,7 +3,7 @@
 int main(void)
 {
     char url[] = "grades.txt";
-    float grade, average_grade = 0.0f;
+    float grade, average_grade = 0.0f; // This ‘f’ ensures that the number is treated as a float literal, without being converted to any other number type (such as double).
     FILE *file;
 
     file = fopen(url, "w");
