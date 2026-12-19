@@ -24,6 +24,8 @@ int main()
 
 }
 
-/*A torre de Hanoi é um problema matemático crescente, em que existem discos empilados em ordem descresente de tamanho.
-O objetivo do jogo é organizar os discos sem que o disco maior fique em cima de um disco menor, conforme o número de discos aumentam,
-leva cada vez mais tempo para organizar cada disco, esse jogo, é um exemplo onde pode ser resolvido com recursividade. */
+/*
+The Tower of Hanoi is a mathematical problem in which disks are stacked in descending order of size.
+The goal of the game is to rearrange the disks so that the largest disk is never placed on top of a smaller one; as the number of disks increases,
+it takes longer and longer to move each disk. This game is an example of a problem that can be solved using recursion.
+*/
