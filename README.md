@@ -14,7 +14,6 @@ And to run that program:
 ./programname.exe
 ```
 
-## Compile with debugger
 If you want to use the debugger to find errors, just run the following commands:
 
 ```bash
