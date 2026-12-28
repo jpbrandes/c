@@ -21,6 +21,6 @@ all: $(TARGETS)
 
 # 'make clean' removes all generated .exe files across all directories
 clean:
-	rm -f $(TARGETS)
+	del /s /q *.exe
 
 .PHONY: all clean
