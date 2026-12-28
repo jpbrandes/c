@@ -26,6 +26,20 @@ And to run that program:
 gdb ./programname.exe
 ```
 
+### Makefile 
+Using the Makefile is a good idea if you want to compile everything at once:
+
+```bash
+make           # Linux / macOS
+mingw32-make   # Windows
+```
+
+To compile a specific exercise:
+
+```bash
+make malloc/calloc.exe
+```
+
 ## Project Structure
 
 - `conditional-flow`: Based entirely on conditions, while, if and for. Primarily logical structure.
